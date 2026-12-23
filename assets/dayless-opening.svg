@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="460" viewBox="0 -40 800 230">
+  <title>DAYLESS</title>
+  <defs>
+    <linearGradient id="amber" x2=".08" y2="1">
+      <stop stop-color="#fff9dc"/><stop offset=".29" stop-color="#ffe9a2"/>
+      <stop offset=".56" stop-color="#faca71"/><stop offset=".83" stop-color="#e49440"/><stop offset="1" stop-color="#ffd674"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#ffe598"/><stop offset=".44" stop-color="#ba692d"/><stop offset=".7" stop-color="#8d3b23"/><stop offset="1" stop-color="#dc8738"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".28" y2=".92">
+      <stop stop-color="#e5ffb6"/><stop offset=".38" stop-color="#81dbb1"/><stop offset="1" stop-color="#177574"/>
+    </linearGradient>
+    <g id="type" fill-rule="evenodd">
+      <path d="M16 9Q36 13 68 9C116 4 146 27 145 68Q141 127 70 137L19 146Q32 135 32 119L30 90L36 83L30 84L29 34Q29 17 16 9ZM61 29L63 116C99 108 113 94 112 62Q110 24 61 29Z"/>
+      <path d="M132 132Q144 123 152 103L180 34Q184 23 177 16L213 20L248 107Q252 118 262 123L205 125Q216 121 211 106L208 98L172 101L168 114Q166 121 178 128ZM177 85L203 83L189 49Z"/>
+      <path d="M235 23Q258 25 288 21Q281 29 288 41L306 70L320 39Q324 30 314 22L359 18Q348 26 340 40L315 83L315 104Q315 116 328 121L270 123Q283 114 283 104L284 83L253 41Q246 29 235 23Z"/>
+      <path d="M365 23Q390 27 417 23Q404 31 404 44L402 105Q447 107 460 86L455 123Q416 119 361 121Q374 114 374 100L373 44Q373 30 365 23Z"/>
+      <path d="M471 22L542 21L561 17L564 51Q553 34 524 36L511 37L511 64Q538 65 548 54L546 89Q538 78 512 79L511 105Q556 111 569 92L564 128L538 125L534 118L533 125L469 122Q480 113 480 100L482 43Q482 31 471 22Z"/>
+      <path id="s" d="M660 14L660 49Q648 28 627 32C608 35 603 49 625 57L643 65Q674 78 664 106Q654 135 612 130L581 126L577 92Q594 116 619 112C642 108 638 96 625 90L601 79Q569 63 585 36Q597 16 628 17Q652 19 660 14Z"/>
+      <use xlink:href="#s" transform="translate(18 -35) scale(1.14 1.35) rotate(3 620 75)"/>
+    </g>
+    <path id="spark" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fffac6"/>
+    <g id="leaf" stroke-linejoin="round">
+      <path d="M0 0Q-10 -15 -27 -13Q-16 3 0 0Z" fill="url(#jade)" stroke="#30241c" stroke-width="2"/>
+      <path d="M-2 -1Q-9 -7 -21 -11L-9 -4Z" fill="#336c57"/>
+    </g>
+    <g id="cap" stroke="#372515" stroke-width="2">
+      <path d="M-5 19Q1 12 -3 0H4Q1 11 5 18Z" fill="#f3d394"/>
+      <path d="M-18 -1C-15 -18 13 -19 18 -2Q21 5 13 5Q1 3 -13 6Q-21 6 -18 -1Z" fill="url(#jade)"/>
+      <path d="M-17 3Q0 -6 17 2Q14 6 4 4Q-13 7 -17 3Z" fill="#ffda8e" stroke-width="1.2"/>
+      <path d="M-10 -7L-7 -9M-1 -8L0 -8M7 -6L8 -5" stroke="#fffacb" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="twig">
+      <path d="M-150 0Q-77 -7 -17 -1L-12 2Q-72 -4 -150 0Z" fill="#e9b76d"/>
+      <use xlink:href="#leaf" transform="translate(-70 -2) rotate(-11) scale(.67)"/>
+      <use xlink:href="#leaf" transform="translate(-65 -2) rotate(-48) scale(.56)"/>
+      <path d="M-30 -1L-23 -5L-15 -1L-23 2Z" fill="#ffecb6"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#type" y="7" fill="#34201e" stroke="#21181b" stroke-width="12"/>
+    <use xlink:href="#type" y="3" fill="#583323" stroke="#49271a" stroke-width="11"/>
+    <use xlink:href="#type" y="2" fill="url(#edge)" stroke="url(#edge)" stroke-width="6"/>
+    <use xlink:href="#type" y="-1.5" fill="url(#amber)" stroke="#ffefaa" stroke-width="2.5"/>
+    <use xlink:href="#type" y="1" fill="url(#amber)" stroke="#a95529" stroke-width="1.25"/>
+    <path fill="#ffefb5" d="M35 20L42 26L40 75L38 68ZM35 130L57 113L57 120ZM83 13Q131 14 138 60L129 45Q122 25 83 13ZM190 27L204 29L233 99L223 86L201 32ZM253 32L261 36L284 72ZM290 85L294 89L290 113ZM381 34L387 40L380 101ZM489 31L549 26L535 31L493 35L487 58ZM586 55Q587 24 629 22Q598 24 586 55ZM683 54Q689 4 749 0Q698 9 683 54Z"/>
+    <path fill="#ab5626" opacity=".62" d="M46 104L51 96L54 102L51 110ZM222 97L226 91L230 97L228 101ZM387 88L392 82L394 90L389 96ZM493 93L497 85L501 91L496 100ZM611 67L622 70L619 74ZM735 77L742 80L736 84Z"/>
+    <path fill="url(#jade)" stroke="#71411f" stroke-width="2" d="M185 88L192 78L200 87L193 97Z"/>
+    <path fill="#e9ffcc" d="M187 88L192 80L192 88Z"/>
+    <use xlink:href="#cap" transform="translate(48 -9) rotate(-12) scale(1.14)"/>
+    <use xlink:href="#cap" transform="translate(77 -4) rotate(18) scale(.72)"/>
+    <use xlink:href="#leaf" transform="translate(90 6) rotate(115) scale(.7)"/>
+    <use xlink:href="#leaf" transform="translate(85 6) rotate(149) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(765 5) rotate(47) scale(1.05)"/>
+    <use xlink:href="#leaf" transform="translate(766 6) rotate(88) scale(.89)"/>
+    <use xlink:href="#leaf" transform="translate(765 7) rotate(144) scale(.98)"/>
+    <use xlink:href="#leaf" transform="translate(25 135) rotate(37)"/>
+    <use xlink:href="#leaf" transform="translate(25 139) rotate(-29) scale(.85)"/>
+    <use xlink:href="#cap" transform="translate(770 126) rotate(22) scale(.86)"/>
+    <use xlink:href="#cap" transform="translate(751 132) rotate(-14) scale(.57)"/>
+    <use xlink:href="#spark" x="120" y="24"/>
+    <use xlink:href="#spark" x="559" y="21"/>
+    <use xlink:href="#spark" x="675" y="133"/>
+    <g transform="translate(400 156)">
+      <use xlink:href="#twig"/><use xlink:href="#twig" transform="scale(-1 1)"/>
+      <path d="M0 -15L14 0L0 16L-14 0Z" fill="#48301e" stroke="#edc881" stroke-width="1.5"/>
+      <path d="M0 -11L10 0L0 12L-10 0Z" fill="url(#jade)"/>
+      <use xlink:href="#spark"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="300" viewBox="0 0 800 150">
+  <title>DAYLESS</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffce2"/>
+      <stop offset=".42" stop-color="#ffe4a5"/>
+      <stop offset=".72" stop-color="#ecb763"/>
+      <stop offset="1" stop-color="#ce853b"/>
+    </linearGradient>
+    <path id="s" d="M663 49Q659 29 637 29C614 29 610 50 628 59L651 70C690 89 669 127 635 127Q614 127 598 120L596 94H598Q605 120 633 120C655 120 664 99 643 87L619 75C586 59 599 23 636 23Q651 23 660 27L666 23 665 49Z"/>
+    <g id="letters" fill-rule="evenodd">
+      <path d="M9 20H61C155 20 148 129 63 129H9V127Q23 124 23 114V35Q23 24 9 22ZM43 28V119C123 141 128 11 43 28Z"/>
+      <path d="M131 124V122Q140 120 146 108L190 17 231 107Q236 120 246 122V124H200V122Q213 119 209 110L201 91H163L155 110Q151 120 164 122V124ZM182 47 166 84H198Z"/>
+      <path d="M239 26H284V28Q272 30 279 41L303 80 327 40Q333 30 320 28V26H355V28Q345 30 337 42L307 88V111Q307 120 320 122V124H274V122Q287 120 287 111V89L257 43Q248 30 239 28Z"/>
+      <path d="M368 26H415V28Q401 30 401 40V115Q412 118 427 117Q451 117 462 95H464L457 124H368V122Q381 120 381 110V40Q381 30 368 28Z"/>
+      <path d="M478 26H551L561 23 563 48H561Q556 33 539 33H511V69H536Q547 69 549 58H551V88H549Q547 76 536 76H511V116Q523 118 541 117Q562 117 569 98H571L566 124H478V122Q491 120 491 110V40Q491 30 478 28Z"/>
+      <use href="#s"/>
+      <use href="#s" x="110"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#letters" y="2" fill="#623815" stroke="#6e4420" stroke-width="1.6"/>
+    <use href="#letters" fill="url(#gold)" stroke="#ffe3a0" stroke-width="1.1"/>
+  </g>
+</svg>

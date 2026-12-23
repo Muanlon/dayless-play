@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#17231f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="DAYLESS">
+  <link rel="manifest" href="game.webmanifest?v=2">
+  <link rel="apple-touch-icon" href="assets/hud-player-portrait-ink-v2.png">
+  <meta name="description" content="DAYLESS，深入地下世界，沿失落地脉探索、战斗并让荒芜重新生长。">
+  <title>DAYLESS</title>
+  <script>
+    if(new URLSearchParams(location.search).has('play')||matchMedia('(hover:none) and (pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))document.documentElement.classList.add('game-only');
+  </script>
+  <link rel="preload" as="image" href="assets/dayless-opening.svg?v=1">
+  <link rel="preload" as="image" href="assets/regions/c1s1.webp">
+  <link rel="preload" as="image" href="assets/ambient-crystalwing-cavebug-sheet-ink-v2.fine.webp">
+  <link rel="stylesheet" href="base.css?v=53">
+  <link rel="stylesheet" href="style.css?v=160">
+  <link rel="stylesheet" href="clearance.css?v=4">
+  <link rel="stylesheet" href="gear.css?v=11">
+  <link rel="stylesheet" href="enhancement.css?v=5">
+  <link rel="stylesheet" href="explore.css?v=4">
+  <link rel="stylesheet" href="journey.css?v=20">
+  <link rel="stylesheet" href="run-controls.css?v=4">
+  <link rel="stylesheet" href="draft.css?v=8">
+  <link rel="stylesheet" href="atlas.css?v=8">
+  <link rel="stylesheet" href="creation.css?v=12">
+  <link rel="stylesheet" href="prologue.css?v=3">
+  <link rel="stylesheet" href="tutorial.css?v=1">
+  <link rel="stylesheet" href="skills.css?v=1">
+  <link rel="stylesheet" href="practice.css?v=6">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><b>DAYLESS</b></div>
+    </header>
+
+    <div class="game-stage"><section class="game-wrap opening">
+      <canvas id="game" width="1920" height="1080" aria-label="DAYLESS 游戏画面"></canvas>
+      <div class="hud">
+        <div class="bars">
+          <div class="player-summary">
+            <button type="button" class="player-avatar-frame" data-panel="characterDetails" aria-label="查看角色详细属性" aria-describedby="avatarLevel" aria-haspopup="dialog" title="查看角色详细属性"><img src="assets/hud-player-portrait-ink-v2.fine.webp" alt=""><span id="avatarLevel">Lv.1</span></button>
+            <div class="player-vitals">
+              <div class="hud-row"><span>HP</span><div class="bar hp"><i id="hpBar"></i></div><b id="hpText">100 / 100</b></div>
+              <div class="hud-row"><span>MP</span><div class="bar mp"><i id="mpBar"></i></div><b id="mpText">100 / 100</b></div>
+            </div>
+          </div>
+          <div id="buffHud" class="buff-hud" aria-label="已获得的技能和当前状态"></div>
+        </div>
+        <div class="hud-meta"><b id="zoneText">无昼前哨</b><span id="zoneGrade">地下安全层 · 菌光生态</span></div>
+      </div>
+      <aside id="taskTracker" aria-label="任务追踪">
+        <button id="taskToggle" type="button" aria-expanded="false" aria-controls="trackedTasks">当前任务<span class="task-expand-hint" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <div id="trackedTasks" hidden></div>
+      </aside>
+      <button id="mapExit" type="button" aria-haspopup="dialog" aria-controls="exitDialog" aria-label="返回选角" title="返回选角"></button>
+      <aside class="minimap" aria-label="当前区域小地图">
+        <svg id="miniTerrain" viewBox="0 0 224 104" aria-hidden="true"></svg>
+        <header><div><b id="miniMapZone">无昼前哨</b><span id="mapLevel">推荐 Lv.1–10</span></div></header>
+        <canvas id="miniMap" width="224" height="104" aria-label="玩家、怪物、NPC与探索点位置"></canvas>
+        <button type="button" id="openAtlas" aria-label="打开大地图" aria-haspopup="dialog" aria-controls="panel" title="打开大地图">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </button>
+      </aside>
+      <div id="mapRouteControls" class="map-route-controls hidden"><button id="prevMapBtn" type="button">‹ 上一地图</button><button id="nextMapBtn" type="button">下一地图 ›</button></div>
+      <div id="bossHud" class="boss-hud hidden"><span id="bossName">失序菌脉母巢</span><div id="bossBars" class="boss-bars"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="elite-poise"><span><i id="bossPoiseBar"></i></span></div><div class="enemy-buffs"><span title="首领减伤 65%" aria-label="首领减伤 65%">◆</span><span title="三层生命" aria-label="三层生命">▤</span><span title="菌脉失序：周期施加负面状态" aria-label="菌脉失序">☠</span></div></div>
+      <div id="eliteHud" class="elite-hud hidden"><strong id="eliteName">菌脉异变体</strong><div id="eliteBars" class="elite-bars"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="elite-poise"><span><i id="elitePoiseBar"></i></span></div><div class="enemy-buffs"><span id="eliteDefenseIcon" title="精英减伤 58%" aria-label="精英减伤 58%">◆</span><span title="菌脉侵染：本图小怪狂暴" aria-label="菌脉侵染">♨</span><span id="eliteWeakIcon" class="weak hidden" title="硬直击破：承伤增加 50%" aria-label="硬直击破">✦</span></div><small id="eliteStatus">异变领域 · 三层生命</small></div>
+      <button id="quickEquip" type="button" class="hidden" aria-live="polite"></button>
+      <div id="toast" class="toast"></div>
+      <aside id="practiceControls" class="practice-controls" hidden aria-label="练功房快捷调试">
+        <header><b>练功房</b><span id="practiceDamage">累计伤害 0</span></header>
+        <button type="button" id="practiceBasic">普通攻击</button>
+        <div id="practiceSkills"></div>
+        <footer><button data-practice="ready">恢复<span> / </span>清冷却</button><button data-practice="reset">重置目标</button><button data-practice="config">配置</button></footer>
+      </aside>
+      <div id="prompt" class="prompt hidden">点击互动</div>
+      <section id="debugEditor" class="debug-editor hidden" aria-label="地图调试工具">
+        <header><b>地图调试模式</b><span id="debugStatus">选择平台或资源进行编辑</span></header>
+        <div class="debug-tools">
+          <button type="button" data-editor-add="flower">＋ 花草</button>
+          <button type="button" data-editor-add="grass">＋ 草丛</button>
+          <button type="button" data-editor-add="rock">＋ 石头</button>
+          <button type="button" data-editor-add="vine">＋ 藤蔓</button>
+          <button type="button" id="editorScaleDownBtn">－ 缩小</button>
+          <button type="button" id="editorScaleUpBtn">＋ 放大</button>
+          <button type="button" id="editorLayerBtn">可遮挡</button>
+          <button type="button" id="editorZBackBtn">向后一层</button>
+          <button type="button" id="editorZFrontBtn">向前一层</button>
+          <button type="button" id="editorDeleteBtn" class="danger">删除选中</button>
+          <button type="button" id="editorCloseBtn">完成编辑</button>
+        </div>
+      </section>
+      <div class="mobile-controls" aria-label="游戏操作">
+        <div id="mobileMoveStick" class="mobile-move" role="application" aria-label="移动摇杆">
+          <i class="mobile-stick-ring"></i>
+          <b id="mobileMoveKnob" class="mobile-stick-knob"></b>
+        </div>
+        <div class="mobile-utility" aria-label="辅助操作">
+          <button type="button" id="menuToggle" aria-expanded="false" aria-label="展开快捷菜单"></button>
+          <button type="button" class="settings-button" data-panel="settings">设置</button>
+          <button type="button" data-panel="battle">技能</button>
+          <button type="button" data-panel="talents">天赋</button>
+          <button type="button" data-panel="codex">图鉴</button>
+          <button type="button" id="journeyBtn" title="任务、营地与战报">任务</button>
+          <button type="button" data-panel="inventory">背包</button>
+          <div class="utility-tools">
+            <button type="button" id="debugToggle" data-debug-toggle aria-pressed="false">调试</button>
+            <button type="button" id="practiceEnter" data-practice="enter">练功房</button>
+          </div>
+        </div>
+        <button type="button" id="autoBtn">挂机</button>
+      </div>
+
+      <aside id="bountyOffer" aria-label="精英悬赏" aria-live="polite" hidden></aside>
+      <section id="chatWindow" class="chat-window compact" aria-label="聊天窗口">
+        <div id="killProgress" role="group" aria-label="无限模式 · 普通怪击杀进度" hidden>
+          <span id="eliteMeter"><i data-quest-icon="elite" aria-hidden="true"></i>精英<b id="eliteKills"></b></span>
+          <span id="bossMeter"><i data-quest-icon="boss" aria-hidden="true"></i>首领<b id="bossKills"></b></span>
+        </div>
+        <header><button id="chatToggle" type="button" aria-label="恢复完整聊天高度">+</button></header>
+        <nav class="chat-tabs" aria-label="聊天频道">
+          <button type="button" class="active" data-chat-channel="all">综合</button>
+          <button type="button" data-chat-channel="system">系统</button>
+          <button type="button" data-chat-channel="world">世界</button>
+          <button type="button" data-chat-channel="friends">好友</button>
+          <button type="button" data-chat-channel="nearby">附近</button>
+          <button type="button" data-chat-channel="guild">工会</button>
+        </nav>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-input">
+          <input id="chatInput" maxlength="80" autocomplete="off" placeholder="输入综合频道消息">
+          <button type="submit">发送</button>
+        </form>
+      </section>
+
+      <div id="startScreen">
+        <h1>DAYLESS</h1>
+        <div class="title-actions" inert>
+          <button type="button" id="startBtn">开始游戏</button>
+          <button type="button" id="exitBtn">退出游戏</button>
+        </div>
+        <p class="farewell">游戏已退出<small>可关闭此页面，或轻触画面返回标题</small></p>
+      </div>
+
+      <div id="firstRun" hidden>
+        <section id="selectHero" aria-label="选择角色" hidden>
+          <h2><img src="assets/dayless-title.svg?v=2" alt="DAYLESS">选择角色</h2>
+          <div id="heroSlots" class="hero-list" role="group" aria-label="角色槽位"></div>
+          <div id="heroTitle"></div>
+          <div id="heroOverview" aria-live="polite"></div>
+          <button type="button" id="enterHero"><span>进入游戏</span></button>
+          <button type="button" id="deleteHero">删除角色</button>
+        </section>
+        <dialog id="deleteHeroDialog" aria-labelledby="deleteHeroTitle" aria-describedby="deleteHeroInfo deleteHeroWarning">
+          <h2 id="deleteHeroTitle">删除这个角色？</h2>
+          <strong id="deleteHeroInfo"></strong>
+          <p id="deleteHeroWarning">该角色的进度、背包和身上装备将永久删除。<br>其他角色和共享仓库会保留。</p>
+          <span id="deleteHeroError" role="alert"></span>
+          <button type="button" id="cancelDeleteHero" autofocus>取消</button>
+          <button type="button" id="confirmDeleteHero">确认删除</button>
+        </dialog>
+        <form id="createHero" autocomplete="off" hidden>
+          <h2 id="originTitle"><img src="assets/dayless-title.svg?v=2" alt="DAYLESS">创建角色</h2>
+          <div class="hero-list origin-classes" role="group" aria-label="选择职业"></div>
+          <div class="origin-back">
+            <button id="creatorBack" type="button">‹　返回</button>
+            <span>职业固定 · 角色共享仓库</span>
+          </div>
+          <div class="origin-caption">
+            <b id="originName"></b>
+            <span id="originPath"></span>
+          </div>
+          <div class="origin-page">
+            <div class="origin-heading"><b>满级技能演示</b><button id="originReplay" type="button">↻　重播</button></div>
+            <canvas id="originDemo" width="960" height="540" aria-label="满级技能演示"></canvas>
+            <div id="originSkills" role="group" aria-label="选择演示技能"></div>
+            <div id="originBrief" aria-live="polite"></div>
+            <div class="origin-entry">
+              <div class="origin-heading"><label id="originLabel" for="originInput">角色名字</label><small id="originLimit">最多 12 个字符</small></div>
+              <input id="originInput" maxlength="12" placeholder="输入名字" aria-describedby="originLimit" enterkeyhint="done">
+            </div>
+          </div>
+          <button id="originStart" type="submit"><span>创建角色</span></button>
+        </form>
+      </div>
+
+      <div class="skill-dock" aria-label="战斗操作">
+        <div class="combat-keys">
+          <button class="attack" data-action="attack"><kbd>J</kbd><b>攻击</b></button>
+          <button data-action="dash"><kbd>K</kbd><b>闪避</b></button>
+        </div>
+      </div>
+      <div class="item-dock" aria-label="快捷道具">
+        <button type="button" data-quick-slot="0"><kbd>6</kbd><i>＋</i><b>道具 1</b><em>0</em></button>
+        <button type="button" data-quick-slot="1"><kbd>7</kbd><i>＋</i><b>道具 2</b><em>0</em></button>
+        <button type="button" data-quick-slot="2"><kbd>8</kbd><i>＋</i><b>道具 3</b><em>0</em></button>
+      </div>
+      <div class="xp-dock">
+        <div class="xp-track"><i id="xpBar"></i><span></span><span></span><span></span><span></span></div>
+        <b><span id="xpText">0 / 35</span> <span id="xpRateBadge" class="xp-rate-badge">地图经验 100%</span></b>
+      </div>
+
+      <dialog id="exitDialog" aria-labelledby="exitTitle" aria-describedby="exitHint">
+        <h2 id="exitTitle"></h2>
+        <p id="exitHint"></p>
+        <button id="cancelExit" type="button" autofocus>取消</button>
+        <button id="confirmExit" type="button"></button>
+      </dialog>
+      <dialog id="clearDialog" aria-labelledby="clearTitle">
+        <header>
+          <div class="clear-crest" aria-hidden="true"><i class="pack-coin"></i><i class="pack-coin"></i><i class="pack-coin"></i><i class="pack-coin"></i></div>
+          <h2 id="clearTitle">关卡通关</h2>
+          <span id="clearLocation"></span>
+        </header>
+        <button type="button" id="clearClose" aria-label="留在当前地图">×</button>
+        <section id="clearItems" aria-label="已获得"></section>
+        <p id="clearRoute"></p>
+        <footer><button type="button" id="clearCamp">返回营地</button><button type="button" id="clearNext">下一关</button></footer>
+      </dialog>
+      <dialog id="draft" aria-label="选择技能"></dialog>
+      <dialog id="panel">
+        <div class="panel-head"><div><small id="panelKicker">FIELD SYSTEM</small><h2 id="panelTitle">系统</h2></div><button id="closePanel" aria-label="关闭">×</button></div>
+        <div id="panelBody" class="panel-body"></div>
+      </dialog>
+    </section></div>
+
+    <div id="phoneStage" hidden>
+      <iframe id="phoneScreen" title="手机横屏预览" width="912" height="420"></iframe>
+    </div>
+    <section class="mobile-preview-card" aria-label="手机扫码验证">
+      <div>
+        <small>MOBILE PLAYTEST · ONLINE</small>
+        <div class="preview-heading">
+          <h2>手机扫码验证</h2>
+          <button id="phoneToggle" type="button" aria-controls="phoneStage" aria-pressed="false">切换到手机</button>
+        </div>
+        <p>扫码进入线上版，使用移动数据或 Wi-Fi 均可横屏游玩。</p>
+        <a href="https://muanlon.github.io/dayless-play/?play=1" style="overflow-wrap:anywhere">https://muanlon.github.io/dayless-play/?play=1</a>
+      </div>
+      <img src="assets/mobile-pages-qr.png?v=2" width="180" height="180" alt="DAYLESS 线上游戏二维码">
+    </section>
+  </main>
+
+  <aside class="rotate-device" aria-label="请横屏游玩">
+    <span>↻</span>
+    <b>请将手机横屏</b>
+    <small>横屏后将完整显示游戏界面</small>
+  </aside>
+
+  <script src="audio.js?v=51"></script>
+  <script src="atlas.js?v=7"></script>
+  <script src="prologue.js?v=5"></script>
+  <script src="tutorial.js?v=11"></script>
+  <script src="skills.js?v=5"></script>
+  <script src="boots.js?v=4"></script>
+  <script src="armor.js?v=2"></script>
+  <script src="helm.js?v=1"></script>
+  <script src="gear-effects.js?v=15"></script>
+  <script src="bow-fx.js?v=10"></script>
+  <script src="mage-fx.js?v=32"></script>
+  <script src="storm-fx.js?v=22"></script>
+  <script src="glacier-fx.js?v=4"></script>
+  <script src="astral-fx.js?v=16"></script>
+  <script src="weapons.js?v=7"></script>
+  <script src="enhancement.js?v=1"></script>
+  <link rel="stylesheet" href="mobile-windows.css?v=14">
+  <script src="skill-branches.js?v=11"></script>
+  <link rel="stylesheet" href="title-effects.css?v=5">
+  <script src="title-effects.js?v=4"></script>
+  <script src="branch-icons.js?v=9"></script>
+  <link rel="stylesheet" href="badge-effects.css?v=5">
+  <link rel="stylesheet" href="buttons.css?v=8">
+  <script src="badge-effects.js?v=3"></script>
+  <script src="biome-landscape.js?v=3"></script>
+  <script src="biome-floor.js?v=4"></script>
+  <script src="biome-foreground.js?v=2"></script>
+  <script src="field-props.js?v=1"></script>
+  <script src="biome-creatures.js?v=4"></script>
+  <script src="game.js?v=373"></script>
+</body>
+</html>
