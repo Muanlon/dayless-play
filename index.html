@@ -14,6 +14,8 @@
   <title>DAYLESS</title>
   <script>
     if(new URLSearchParams(location.search).has('play')||matchMedia('(hover:none) and (pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))document.documentElement.classList.add('game-only');
+    const refreshId=new URLSearchParams(location.search).get('refresh');
+    if(refreshId)window.daylessRefresh='refresh='+encodeURIComponent(refreshId);
     // This recovery UI must work even when the game's scripts or styles never arrive.
     if(location.protocol!=='file:')(()=>{
       const key='dayless-boot-retries';
@@ -313,7 +315,7 @@
   </aside>
 
   <script src="biome-ambience.js?v=1"></script>
-  <script src="audio.js?v=54"></script>
+  <script src="audio.js?v=55"></script>
   <script src="atlas.js?v=7"></script>
   <script src="prologue.js?v=5"></script>
   <script src="tutorial.js?v=11"></script>
@@ -344,6 +346,6 @@
   <script src="camp-scene.js?v=2"></script>
   <script src="field-props.js?v=2"></script>
   <script src="biome-creatures.js?v=4"></script>
-  <script src="game.js?v=381"></script>
+  <script src="game.js?v=382"></script>
 </body>
 </html>
