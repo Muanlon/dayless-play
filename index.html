@@ -14,12 +14,63 @@
   <title>DAYLESS</title>
   <script>
     if(new URLSearchParams(location.search).has('play')||matchMedia('(hover:none) and (pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))document.documentElement.classList.add('game-only');
+    // This recovery UI must work even when the game's scripts or styles never arrive.
+    if(location.protocol!=='file:')(()=>{
+      const key='dayless-boot-retries';
+      let attempts=0,failed=false,retryTimer;
+      try{attempts=Number(sessionStorage.getItem(key))||0;}catch{attempts=2;}
+      function show(message){
+        const box=document.getElementById('bootStatus');
+        if(!box)return;
+        box.hidden=false;
+        box.querySelector('span').textContent=message;
+        box.querySelector('button').onclick=()=>location.reload();
+      }
+      function retry(){
+        if(!navigator.onLine||document.hidden)return;
+        try{sessionStorage.setItem(key,String(attempts+1));}catch{return;}
+        location.reload();
+      }
+      function recover(){
+        clearTimeout(retryTimer);
+        if(!navigator.onLine)return show('网络已断开，联网后自动重试');
+        if(attempts>=2)return show('加载未完成，请检查网络后重试');
+        show('加载中断，即将自动重试');
+        retryTimer=setTimeout(retry,attempts?5000:1800);
+      }
+      function error(event){
+        const node=event.target;
+        if(failed||!(node.tagName==='SCRIPT'||node.rel==='stylesheet'||event.filename?.includes('.js')))return;
+        failed=true;
+        recover();
+      }
+      function resume(){
+        if(!document.hidden&&(failed||!navigator.onLine||document.getElementById('bootStatus')?.hidden===false))recover();
+      }
+      const slow=setTimeout(()=>{if(!failed)show(navigator.onLine?'加载较慢，正在等待资源…':'网络已断开，联网后自动重试');},9000);
+      const timeout=setTimeout(recover,30000);
+      addEventListener('error',error,true);
+      addEventListener('offline',resume);
+      addEventListener('online',resume);
+      document.addEventListener('visibilitychange',resume);
+      window.finishDaylessBoot=()=>{
+        if(failed)return;
+        clearTimeout(slow);clearTimeout(timeout);clearTimeout(retryTimer);
+        removeEventListener('error',error,true);
+        removeEventListener('offline',resume);
+        removeEventListener('online',resume);
+        document.removeEventListener('visibilitychange',resume);
+        document.getElementById('bootStatus').hidden=true;
+        try{sessionStorage.removeItem(key);}catch{}
+        delete window.finishDaylessBoot;
+      };
+    })();
   </script>
   <link rel="preload" as="image" href="assets/dayless-opening.svg?v=1">
   <link rel="preload" as="image" href="assets/regions/c1s1.webp">
   <link rel="preload" as="image" href="assets/ambient-crystalwing-cavebug-sheet-ink-v2.fine.webp">
   <link rel="stylesheet" href="base.css?v=53">
-  <link rel="stylesheet" href="style.css?v=161">
+  <link rel="stylesheet" href="style.css?v=162">
   <link rel="stylesheet" href="clearance.css?v=4">
   <link rel="stylesheet" href="gear.css?v=11">
   <link rel="stylesheet" href="enhancement.css?v=5">
@@ -35,6 +86,11 @@
   <link rel="stylesheet" href="practice.css?v=6">
 </head>
 <body>
+  <div id="bootStatus" hidden role="status" style="position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82vw,310px);padding:24px 16px;text-align:center;background:#17231ff5;color:#fff4d3;border:1px solid #ae9060;border-radius:12px;font:15px/1.6 system-ui">
+    <strong style="display:block;letter-spacing:.16em;color:#f3cb83;margin-bottom:10px">DAYLESS</strong>
+    <span></span>
+    <button type="button" style="display:block;margin:16px auto 0;padding:10px 28px;border:1px solid #ffdc93;border-radius:6px;background:#f4cb80;color:#362415;font:bold 15px system-ui;cursor:pointer">重新加载</button>
+  </div>
   <main class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span><b>DAYLESS</b></div>
@@ -143,6 +199,7 @@
 
       <div id="startScreen">
         <h1>DAYLESS</h1>
+        <button type="button" id="openingSound" hidden>开启声音</button>
         <div class="title-actions" inert>
           <button type="button" id="startBtn">开始游戏</button>
           <button type="button" id="exitBtn">退出游戏</button>
@@ -256,7 +313,7 @@
   </aside>
 
   <script src="biome-ambience.js?v=1"></script>
-  <script src="audio.js?v=53"></script>
+  <script src="audio.js?v=54"></script>
   <script src="atlas.js?v=7"></script>
   <script src="prologue.js?v=5"></script>
   <script src="tutorial.js?v=11"></script>
@@ -287,6 +344,6 @@
   <script src="camp-scene.js?v=2"></script>
   <script src="field-props.js?v=2"></script>
   <script src="biome-creatures.js?v=4"></script>
-  <script src="game.js?v=380"></script>
+  <script src="game.js?v=381"></script>
 </body>
 </html>
