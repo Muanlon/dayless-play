@@ -72,16 +72,16 @@
   <link rel="preload" as="image" href="assets/regions/c1s1.webp">
   <link rel="preload" as="image" href="assets/ambient-crystalwing-cavebug-sheet-ink-v2.fine.webp">
   <link rel="stylesheet" href="base.css?v=53">
-  <link rel="stylesheet" href="style.css?v=168">
+  <link rel="stylesheet" href="style.css?v=169">
   <link rel="stylesheet" href="clearance.css?v=5">
   <link rel="stylesheet" href="gear.css?v=11">
-  <link rel="stylesheet" href="enhancement.css?v=6">
+  <link rel="stylesheet" href="enhancement.css?v=7">
   <link rel="stylesheet" href="explore.css?v=4">
   <link rel="stylesheet" href="journey.css?v=20">
   <link rel="stylesheet" href="run-controls.css?v=4">
   <link rel="stylesheet" href="draft.css?v=8">
   <link rel="stylesheet" href="atlas.css?v=8">
-  <link rel="stylesheet" href="creation.css?v=13">
+  <link rel="stylesheet" href="creation.css?v=14">
   <link rel="stylesheet" href="prologue.css?v=3">
   <link rel="stylesheet" href="tutorial.css?v=1">
   <link rel="stylesheet" href="skills.css?v=2">
@@ -103,13 +103,12 @@
       <div class="hud">
         <div class="bars">
           <div class="player-summary">
-            <button type="button" class="player-avatar-frame" data-panel="characterDetails" aria-label="查看角色详细属性" aria-describedby="avatarLevel" aria-haspopup="dialog" title="查看角色详细属性"><img src="assets/hud-player-portrait-ink-v2.fine.webp" alt=""><span id="avatarLevel">起源一阶</span></button>
+            <button type="button" class="player-avatar-frame" data-panel="characterDetails" aria-label="查看角色详细属性" aria-describedby="avatarLevel" aria-haspopup="dialog" title="查看角色详细属性"><img src="assets/hud-player-portrait-ink-v2.fine.webp" alt=""><span id="avatarLevel">Lv.1</span></button>
             <div class="player-vitals">
               <div class="hud-row"><span>HP</span><div class="bar hp"><i id="hpBar"></i></div><b id="hpText">100 / 100</b></div>
               <div class="hud-row"><span>MP</span><div class="bar mp"><i id="mpBar"></i></div><b id="mpText">100 / 100</b></div>
             </div>
           </div>
-          <button type="button" id="breakthrough" hidden>突破</button>
           <div id="buffHud" class="buff-hud" aria-label="已获得的技能和当前状态"></div>
         </div>
         <div class="hud-meta"><b id="zoneText">无昼前哨</b><span id="zoneGrade">地下安全层 · 菌光生态</span></div>
@@ -121,7 +120,7 @@
       <button id="mapExit" type="button" aria-haspopup="dialog" aria-controls="exitDialog" aria-label="返回选角" title="返回选角"></button>
       <aside class="minimap" aria-label="当前区域小地图">
         <svg id="miniTerrain" viewBox="0 0 224 104" aria-hidden="true"></svg>
-        <header><div><b id="miniMapZone">无昼前哨</b><span id="mapLevel">推荐起源一阶</span></div></header>
+        <header><div><b id="miniMapZone">无昼前哨</b><span id="mapLevel">推荐 Lv.1–10</span></div></header>
         <canvas id="miniMap" width="224" height="104" aria-label="玩家、怪物、NPC与探索点位置"></canvas>
         <button type="button" id="openAtlas" aria-label="打开大地图" aria-haspopup="dialog" aria-controls="panel" title="打开大地图">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
@@ -265,7 +264,7 @@
       </div>
       <div class="xp-dock">
         <div class="xp-track"><i id="xpBar"></i><span></span><span></span><span></span><span></span></div>
-        <b><span id="xpText">0</span> <span id="xpRateBadge" class="xp-rate-badge">地图经验 100%</span></b>
+        <b><span id="xpText">0 / 35</span> <span id="xpRateBadge" class="xp-rate-badge">地图经验 100%</span></b>
       </div>
 
       <dialog id="exitDialog" aria-labelledby="exitTitle" aria-describedby="exitHint">
@@ -319,8 +318,8 @@
   <script src="audio.js?v=65"></script>
   <script src="atlas.js?v=7"></script>
   <script src="prologue.js?v=5"></script>
-  <script src="tutorial.js?v=13"></script>
-  <script src="skills.js?v=6"></script>
+  <script src="tutorial.js?v=14"></script>
+  <script src="skills.js?v=7"></script>
   <script src="boots.js?v=4"></script>
   <script src="armor.js?v=2"></script>
   <script src="helm.js?v=1"></script>
@@ -348,6 +347,6 @@
   <script src="field-props.js?v=3"></script>
   <script src="biome-creatures.js?v=5"></script>
   <script src="boss-fx.js?v=3"></script>
-  <script src="game.js?v=406"></script>
+  <script src="game.js?v=407"></script>
 </body>
 </html>

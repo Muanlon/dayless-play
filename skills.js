@@ -9,7 +9,7 @@ window.DaylessSkills=(()=>{const p=e=>e<4?"主动":e<6?"被动":"终极",i=e=>ty
         <button data-close-inventory-subpanel aria-label="关闭技能">×</button>
       </header>
       <nav>${H}</nav>
-      ${s===6&&S?`<div class="tree-locked" role="status">${i(e[s].icon)}<strong>${y}</strong>达到初识一阶后解锁</div>`:`
+      ${s===6&&S?`<div class="tree-locked" role="status">${i(e[s].icon)}<strong>${y}</strong>达到 100 级后解锁</div>`:`
       <div class="tree-bar"><strong>${y}</strong><b>Lv.${d}</b><small>${D?"本局主动技能由卡片决定":p(s)+"　·　"+K}</small></div>
       <div class="tree-field"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${B}</svg>${I}</div>
       <footer>${i(L.icon)}
