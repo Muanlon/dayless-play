@@ -72,20 +72,19 @@
   <link rel="preload" as="image" href="assets/regions/c1s1.webp">
   <link rel="preload" as="image" href="assets/ambient-crystalwing-cavebug-sheet-ink-v2.fine.webp">
   <link rel="stylesheet" href="base.css?v=53">
-  <link rel="stylesheet" href="style.css?v=170">
+  <link rel="stylesheet" href="style.css?v=173">
   <link rel="stylesheet" href="clearance.css?v=5">
-  <link rel="stylesheet" href="gear.css?v=11">
-  <link rel="stylesheet" href="enhancement.css?v=7">
+  <link rel="stylesheet" href="gear.css?v=13">
+  <link rel="stylesheet" href="enhancement.css?v=8">
   <link rel="stylesheet" href="explore.css?v=4">
   <link rel="stylesheet" href="journey.css?v=20">
   <link rel="stylesheet" href="run-controls.css?v=4">
   <link rel="stylesheet" href="draft.css?v=8">
-  <link rel="stylesheet" href="atlas.css?v=8">
-  <link rel="stylesheet" href="creation.css?v=14">
-  <link rel="stylesheet" href="prologue.css?v=3">
+  <link rel="stylesheet" href="atlas.css?v=9">
+  <link rel="stylesheet" href="creation.css?v=15">
+  <link rel="stylesheet" href="prologue.css?v=4">
   <link rel="stylesheet" href="tutorial.css?v=1">
-  <link rel="stylesheet" href="skills.css?v=2">
-  <link rel="stylesheet" href="practice.css?v=6">
+  <link rel="stylesheet" href="practice.css?v=7">
 </head>
 <body>
   <div id="bootStatus" hidden role="status" style="position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82vw,310px);padding:24px 16px;text-align:center;background:#17231ff5;color:#fff4d3;border:1px solid #ae9060;border-radius:12px;font:15px/1.6 system-ui">
@@ -164,7 +163,6 @@
         <div class="mobile-utility" aria-label="辅助操作">
           <button type="button" id="menuToggle" aria-expanded="false" aria-label="展开快捷菜单"></button>
           <button type="button" class="settings-button" data-panel="settings">设置</button>
-          <button type="button" data-panel="battle">技能</button>
           <button type="button" data-panel="talents">天赋</button>
           <button type="button" data-panel="codex">图鉴</button>
           <button type="button" id="journeyBtn" title="任务、营地与战报">任务</button>
@@ -227,26 +225,13 @@
         </dialog>
         <form id="createHero" autocomplete="off" hidden>
           <h2 id="originTitle"><img src="assets/dayless-title.svg?v=2" alt="DAYLESS">创建角色</h2>
-          <div class="hero-list origin-classes" role="group" aria-label="选择职业"></div>
-          <div class="origin-back">
-            <button id="creatorBack" type="button">‹　返回</button>
-            <span>职业固定 · 角色共享仓库</span>
+          <div class="hero-list origin-looks" role="group" aria-label="选择角色"></div>
+          <div class="origin-back"><button id="creatorBack" type="button">‹　返回</button></div>
+          <div class="origin-entry">
+            <div class="origin-heading"><label id="originLabel" for="originInput">角色名字</label><small id="originLimit">最多 12 个字符</small></div>
+            <input id="originInput" maxlength="12" placeholder="输入名字" aria-describedby="originLimit" enterkeyhint="done">
+            <button id="originStart" type="submit">进入游戏</button>
           </div>
-          <div class="origin-caption">
-            <b id="originName"></b>
-            <span id="originPath"></span>
-          </div>
-          <div class="origin-page">
-            <div class="origin-heading"><b>满级技能演示</b><button id="originReplay" type="button">↻　重播</button></div>
-            <canvas id="originDemo" width="960" height="540" aria-label="满级技能演示"></canvas>
-            <div id="originSkills" role="group" aria-label="选择演示技能"></div>
-            <div id="originBrief" aria-live="polite"></div>
-            <div class="origin-entry">
-              <div class="origin-heading"><label id="originLabel" for="originInput">角色名字</label><small id="originLimit">最多 12 个字符</small></div>
-              <input id="originInput" maxlength="12" placeholder="输入名字" aria-describedby="originLimit" enterkeyhint="done">
-            </div>
-          </div>
-          <button id="originStart" type="submit"><span>创建角色</span></button>
         </form>
       </div>
 
@@ -316,28 +301,28 @@
 
   <script src="biome-ambience.js?v=1"></script>
   <script src="audio.js?v=65"></script>
-  <script src="atlas.js?v=7"></script>
-  <script src="prologue.js?v=5"></script>
-  <script src="tutorial.js?v=14"></script>
-  <script src="skills.js?v=7"></script>
+  <script src="atlas.js?v=8"></script>
+  <script src="prologue.js?v=6"></script>
+  <script src="tutorial.js?v=16"></script>
+  <script src="skills.js?v=10"></script>
   <script src="boots.js?v=4"></script>
   <script src="armor.js?v=2"></script>
-  <script src="helm.js?v=1"></script>
+  <script src="helm.js?v=2"></script>
   <script src="gear-effects.js?v=17"></script>
   <script src="bow-fx.js?v=10"></script>
   <script src="mage-fx.js?v=32"></script>
   <script src="storm-fx.js?v=22"></script>
   <script src="glacier-fx.js?v=5"></script>
   <script src="astral-fx.js?v=17"></script>
-  <script src="weapons.js?v=7"></script>
+  <script src="weapons.js?v=8"></script>
   <script src="enhancement.js?v=1"></script>
-  <link rel="stylesheet" href="mobile-windows.css?v=14">
+  <link rel="stylesheet" href="mobile-windows.css?v=15">
   <script src="skill-branches.js?v=11"></script>
   <link rel="stylesheet" href="title-effects.css?v=5">
   <script src="title-effects.js?v=4"></script>
   <script src="branch-icons.js?v=9"></script>
   <link rel="stylesheet" href="badge-effects.css?v=5">
-  <link rel="stylesheet" href="buttons.css?v=9">
+  <link rel="stylesheet" href="buttons.css?v=16">
   <link rel="stylesheet" href="services.css?v=8">
   <script src="badge-effects.js?v=4"></script>
   <script src="biome-landscape.js?v=4"></script>
@@ -345,8 +330,13 @@
   <script src="biome-foreground.js?v=2"></script>
   <script src="camp-scene.js?v=3"></script>
   <script src="field-props.js?v=5"></script>
-  <script src="biome-creatures.js?v=5"></script>
+  <script src="biome-creatures.js?v=6"></script>
   <script src="boss-fx.js?v=3"></script>
-  <script src="game.js?v=411"></script>
+  <link rel="stylesheet" href="passive-atlas.css?v=9">
+  <link rel="stylesheet" href="skills.css?v=4">
+  <link rel="stylesheet" href="skill-gems.css?v=2">
+  <script src="passive-atlas.js?v=9"></script>
+  <script src="skill-gems.js?v=4"></script>
+  <script src="game.js?v=420"></script>
 </body>
 </html>

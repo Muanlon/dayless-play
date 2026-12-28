@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="320" viewBox="0 0 512 320" fill="#fff1bc" stroke="#492d29" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="gold" x2=".36" y2="1"><stop stop-color="#fffbd1"/><stop offset=".52" stop-color="#ffcf6b"/><stop offset="1" stop-color="#bc6234"/></linearGradient>
+    <linearGradient id="teal" x2=".35" y2="1"><stop stop-color="#efffcf"/><stop offset=".47" stop-color="#84eac2"/><stop offset="1" stop-color="#23717c"/></linearGradient>
+    <linearGradient id="iron" x2=".45" y2="1"><stop stop-color="#ffffee"/><stop offset=".53" stop-color="#ccdee5"/><stop offset="1" stop-color="#716382"/></linearGradient>
+    <linearGradient id="red" x2=".25" y2="1"><stop stop-color="#ffdf93"/><stop offset=".47" stop-color="#ff9060"/><stop offset="1" stop-color="#ad3656"/></linearGradient>
+    <linearGradient id="leaf" x2=".55" y2="1"><stop stop-color="#f4ffc4"/><stop offset=".5" stop-color="#abde6b"/><stop offset="1" stop-color="#369977"/></linearGradient>
+    <linearGradient id="dusk" x2=".35" y2="1"><stop stop-color="#e3f9fa"/><stop offset=".5" stop-color="#9da1de"/><stop offset="1" stop-color="#524480"/></linearGradient>
+    <path id="gleam" stroke="none" fill="#fffacd" d="M0-9Q1-1 8 0 1 1 0 9-1 1-8 0-1-1 0-9"/>
+    <g id="dart">
+      <path d="M-24-3H9L4-11 27 0 4 11 9 3H-24Z"/>
+      <path fill="#fffce3" stroke="none" d="M-22-1.6H12L8-8 24 0H-22Z"/>
+      <path fill="#623432" opacity=".37" stroke="none" d="M12 1H23L8 8Z"/>
+    </g>
+    <g id="pinion">
+      <path d="M0 5Q-9 2-24-15C-25-6-22-2-18 0L-23-1Q-20 6-12 8L-17 9Q-11 15-2 11Z"/>
+      <path d="M-22-9Q-16 3-3 6L-11 5Z" fill="#fffbe4" stroke="none"/>
+    </g>
+    <g id="leaflet">
+      <path fill="url(#leaf)" d="M0 0Q-10-18 16-22C14-6 13 0 0 0Z"/>
+      <path stroke="#558856" fill="none" d="M-3 5 8-12"/>
+    </g>
+  </defs>
+  <!-- Far shot, escape, recovery, swift foot, nock, hunter's heart -->
+  <g transform="translate(0 0)">
+    <path d="M8 10 13 50 54 55" fill="none" stroke="#d8f9da" stroke-width="3"/>
+    <path fill="url(#gold)" d="M5 7Q12 12 22 11C38 11 53 27 53 41Q52 53 57 58L45 51Q47 32 31 24 20 17 13 19Z"/>
+    <path stroke="#fffadd" fill="none" d="M12 12Q25 11 34 17M48 33Q52 40 50 49"/>
+    <use xlink:href="#dart" fill="url(#teal)" transform="translate(33 31) rotate(-45) scale(1.23)"/>
+    <path fill="url(#teal)" d="M17 39 23 42 26 48 13 58 12 51 6 50Z"/>
+  </g>
+  <g transform="translate(64 0)">
+    <path fill="#a1ead4" stroke="none" d="M3 25 23 20 20 25ZM6 34 27 30 24 35ZM4 45 19 40 20 44Z"/>
+    <path fill="url(#teal)" d="M25 7 32 10Q33 22 42 11L49 9Q46 23 58 25L49 35 55 50 33 57 16 47 23 32 15 21Q24 20 25 7Z"/>
+    <path fill="#23666a" stroke="none" d="M21 42 34 48 50 43 44 30 34 38 25 31Z"/>
+    <path fill="url(#gold)" d="M17 22 35 28 51 20 54 26 34 37 19 30Z"/>
+    <path fill="#fff5cf" d="M34 24 40 30 34 38 29 30Z"/>
+  </g>
+  <g transform="translate(128 0)">
+    <path fill="url(#teal)" d="M31 5C28 16 8 27 10 41A21 19 0 0 0 51 40Q51 28 31 5Z"/>
+    <path fill="#3e819e" stroke="none" d="M13 40Q24 48 34 38T48 36C55 53 19 66 13 40Z"/>
+    <path stroke="#e5ffea" fill="none" stroke-width="4" d="M17 36Q18 30 26 24"/>
+    <use xlink:href="#dart" fill="url(#gold)" transform="translate(39 31) rotate(-49) scale(.92)"/>
+    <use xlink:href="#gleam" transform="translate(44 50)"/>
+  </g>
+  <g transform="translate(192 0)">
+    <path fill="url(#teal)" d="M21 7 52 13 41 34Q40 40 53 43L58 52Q46 59 27 50L13 49 10 37Q22 34 21 7Z"/>
+    <path fill="url(#gold)" d="M16 6 55 11 50 22 17 16ZM13 36 37 29 40 36 16 43Z"/>
+    <path fill="#e2a461" d="M14 42Q24 40 37 47T58 48L58 55Q46 60 27 53L14 54Z"/>
+    <path fill="#e7fec5" stroke="none" d="M4 24 20 21 16 26ZM4 33 18 30 15 34Z"/>
+  </g>
+  <g transform="translate(256 0)">
+    <path fill="url(#teal)" d="M18 6 28 27 23 41 10 55 13 39 18 33 17 26 7 24Z"/>
+    <path fill="none" stroke="#fff5be" stroke-width="3" d="M48 8 20 31 47 56"/>
+    <use xlink:href="#dart" fill="url(#gold)" transform="translate(36 31) scale(.86 1.35)"/>
+    <path fill="url(#teal)" d="M8 18 20 21 29 32 20 43 7 46 14 32Z"/>
+    <use xlink:href="#gleam" transform="translate(38 14)"/>
+  </g>
+  <g transform="translate(320 0)">
+    <use xlink:href="#pinion" fill="url(#gold)" transform="translate(32 29) scale(1.13 1.35)"/>
+    <use xlink:href="#pinion" fill="url(#gold)" transform="translate(32 29) scale(-1.13 1.35)"/>
+    <path fill="url(#teal)" d="M32 25C17 8 7 34 32 56 57 34 47 8 32 25Z"/>
+    <path fill="#187280" stroke="none" d="M32 31 46 25Q46 37 32 52Z"/>
+    <path fill="#e8ffcf" stroke="none" d="M20 25 30 31 31 49 25 36Z"/>
+    <path fill="url(#gold)" d="M32 5 40 14 32 24 24 14Z"/>
+    <use xlink:href="#gleam" transform="translate(32 32) scale(1 1.22)"/>
+  </g>
+  <!-- Rapid fire, quick bow, tailwind, fleet step, wind quiver, barrage -->
+  <g transform="translate(384 0)">
+    <path stroke="none" fill="#ffeaca" d="M6 29 23 9 16 23ZM19 55 35 38 27 51Z"/>
+    <use xlink:href="#dart" fill="url(#gold)" transform="translate(25 26) rotate(-42) scale(.96)"/>
+    <use xlink:href="#dart" fill="url(#gold)" transform="translate(36 38) rotate(-42) scale(1.07)"/>
+  </g>
+  <g transform="translate(448 0)">
+    <path fill="none" stroke="#ffdf9a" stroke-width="3.5" d="M36 7 9 32 36 57"/>
+    <path fill="url(#gold)" d="M27 5C43 8 51 16 53 28L58 33 53 37Q44 58 27 59L35 50Q55 31 35 15Z"/>
+    <path fill="#fcf6c2" stroke="none" d="M6 20 31 19 25 23ZM4 29 39 26 33 32 5 34ZM6 42 28 39 34 45Z"/>
+    <path fill="url(#teal)" d="M48 24 58 32 48 41 43 32Z"/>
+  </g>
+  <g transform="translate(0 64)">
+    <path fill="url(#gold)" d="M5 34C19 32 19 13 57 7L48 18 53 18Q44 28 32 29L39 32 9 38Z"/>
+    <path fill="none" stroke="#fff3c3" stroke-width="3.5" d="M12 44Q24 39 47 38C62 38 59 26 54 28M22 51C51 44 39 61 36 57"/>
+    <path fill="none" stroke="#b36b33" d="M12 33 42 17"/>
+  </g>
+  <g transform="translate(64 64)">
+    <path fill="url(#gold)" d="M36 6C26 10 17 22 20 36Q21 42 37 50L49 41Q41 34 46 29 53 13 36 6ZM41 47 30 55Q40 64 49 54Z"/>
+    <use xlink:href="#pinion" fill="url(#iron)" transform="translate(30 25) rotate(8) scale(1.09)"/>
+    <path fill="url(#red)" d="M23 28 38 21 42 27 27 34Z"/>
+  </g>
+  <g transform="translate(128 64)">
+    <path fill="url(#iron)" d="M21 34 20 15 25 5 31 15 28 31 33 12 42 5 44 17 35 33 47 15 57 12 55 24 36 41Z"/>
+    <path fill="url(#gold)" d="M13 19 50 32 30 58 10 52Z"/>
+    <path stroke="none" fill="#b65734" d="M30 33 44 36 29 56 22 53Z"/>
+    <path fill="url(#teal)" d="M13 17 51 29 47 38 10 26Z"/>
+    <path stroke="#fff5bc" stroke-width="3" d="M21 35 18 46"/>
+  </g>
+  <g transform="translate(192 64)">
+    <path fill="url(#gold)" d="M6 27 13 23 16 12 22 11 20 25 26 23 12 43ZM41 28 48 24 51 11 57 10 55 26 58 24 47 44Z"/>
+    <use xlink:href="#dart" transform="translate(31 31) rotate(99) scale(1 1.22)" fill="url(#gold)"/>
+    <path stroke="#fff1ac" stroke-width="3" d="M9 47 7 53M41 49 39 55"/>
+  </g>
+  <!-- Eagle eye, weak spot, puncture, steady aim, armor pierce, headshot -->
+  <g transform="translate(256 64)">
+    <path fill="url(#iron)" d="M6 16 27 21 58 13 45 24 56 25Q49 48 17 47L8 35 19 35Z"/>
+    <path fill="url(#red)" d="M12 26Q30 33 53 21 35 51 18 37Z"/>
+    <path fill="#492d29" d="M26 27 36 27 33 38 28 35Z"/>
+    <path fill="url(#gold)" d="M6 9Q14 18 30 21L26 30Q9 24 6 9Z"/>
+    <use xlink:href="#gleam" transform="translate(36 28) scale(.68)"/>
+  </g>
+  <g transform="translate(320 64)">
+    <path fill="url(#red)" d="M30 22C9 1-9 37 30 56 61 38 60 6 30 22Z"/>
+    <path fill="#b33b40" stroke="none" d="M12 34Q23 43 39 31L46 37 30 53Z"/>
+    <path fill="none" stroke="#ffe3ad" stroke-width="4" d="M13 27Q14 19 20 21"/>
+    <path fill="url(#gold)" d="M52 7 57 12 41 29 47 33 24 39 32 18 36 24Z"/>
+  </g>
+  <g transform="translate(384 64)">
+    <path fill="url(#iron)" d="M9 16 29 6 26 24 33 25 22 36 23 51Q10 43 9 16ZM35 8 53 16Q49 49 28 57L34 39 30 37 43 23 33 22Z"/>
+    <use xlink:href="#dart" fill="url(#red)" transform="translate(34 29) rotate(-36) scale(1.12 .95)"/>
+    <path stroke="none" fill="#ffe3af" d="M6 20 15 27 7 26ZM46 44 55 48 51 40Z"/>
+  </g>
+  <g transform="translate(448 64)">
+    <path d="M25 11C14 13 9 21 10 27L16 23 20 15ZM41 11Q53 13 55 26L47 21ZM9 38Q11 50 26 54L18 46ZM39 53Q52 50 55 37L48 43Z" fill="url(#red)"/>
+    <path d="M7 32H21M32 6V21M57 32H43M32 58V43" stroke="#ffdd96" stroke-width="5"/>
+    <circle cx="32" cy="32" r="8" fill="url(#red)"/>
+    <circle cx="30" cy="30" r="3" fill="#ffface" stroke="none"/>
+  </g>
+  <g transform="translate(0 128)">
+    <path fill="url(#iron)" d="M18 8 34 15 23 55 8 46ZM38 10 48 17 35 55 28 51Z"/>
+    <path fill="url(#red)" d="M6 29 15 27 14 36 6 35ZM22 28 36 27 31 17 59 30 32 45 36 35 19 36Z"/>
+    <path fill="#ffefbd" stroke="none" d="M24 29 39 28 35 21 55 30 23 32Z"/>
+    <path stroke="#ffc490" stroke-width="3" d="M49 21 55 16M48 41 55 46"/>
+  </g>
+  <g transform="translate(64 128)">
+    <path fill="url(#red)" d="M6 26Q15 2 37 10L56 6 50 21 58 20 45 32 47 47 23 58 27 44 7 50 13 38Z"/>
+    <path fill="url(#iron)" d="M13 28Q19 10 34 15L47 13 40 27 48 24 39 39 32 37 29 48 15 42 17 34Z"/>
+    <path fill="#452637" d="M17 28 24 27 25 32 19 34ZM33 26 41 24 34 33 30 31Z"/>
+    <path fill="url(#gold)" d="M20 35 32 35 25 48Z"/>
+    <use xlink:href="#gleam" transform="translate(31 20) scale(1.14)"/>
+  </g>
+  <!-- Fieldcraft, barb, rainstorm, shade, snare, sky net -->
+  <g transform="translate(128 128)">
+    <path fill="url(#leaf)" d="M6 31Q23 34 24 43L26 24 16 28 31 6 44 28 34 24 34 43Q41 31 58 28L46 46 31 57 16 47Z"/>
+    <path fill="#318b66" stroke="none" d="M30 52 31 12 40 24 33 20 33 49 48 38 41 46Z"/>
+    <path fill="none" stroke="#d0ff9b" stroke-width="3" d="M11 19V10M51 20V11"/>
+  </g>
+  <g transform="translate(192 128)">
+    <path fill="url(#leaf)" d="M6 50 25 29Q18 26 10 36L14 20 31 18 55 7 47 36 47 49 32 57Q38 49 35 39L14 57Z"/>
+    <path fill="#2d8064" stroke="none" d="M50 13 31 37 36 35 40 49 44 43 44 34Z"/>
+    <path stroke="#efffd0" stroke-width="4" d="M17 25 32 23 46 15M13 50 29 33"/>
+  </g>
+  <g transform="translate(256 128)">
+    <path fill="url(#teal)" d="M14 30C2 29 4 14 17 16 23 1 45 2 47 18 60 16 61 34 48 34Z"/>
+    <path fill="#348469" stroke="none" d="M11 26Q23 29 29 21C33 29 45 23 55 26L50 32 13 29Z"/>
+    <path fill="url(#leaf)" d="M15 27 19 27 16 39 21 36 9 53 7 35 11 39ZM32 23 39 24 34 40 40 38 26 59 22 35 27 39ZM51 29 56 29 51 42 56 40 43 55 42 38 46 40Z"/>
+  </g>
+  <g transform="translate(320 128)">
+    <path fill="url(#dusk)" d="M22 13Q32 3 47 10L58 40 37 55 26 33Z"/>
+    <path fill="#413456" d="M34 26 45 17 53 39 43 45Z"/>
+    <path fill="url(#teal)" d="M5 43 14 15Q25 4 38 22L46 42 24 57Z"/>
+    <path fill="#263342" d="M11 40 24 19 39 40 24 51Z"/>
+    <path fill="#c2ff98" stroke="none" d="M13 34 23 37 20 41 15 39ZM26 37 35 33 32 40 28 41ZM42 28 49 25 46 31Z"/>
+  </g>
+  <g transform="translate(384 128)">
+    <path fill="none" stroke-width="11" d="M10 54Q17 32 43 41C58 48 59 11 36 17 9 23 26 54 49 54"/>
+    <path fill="none" stroke="#a9da69" stroke-width="6" d="M10 54Q17 32 43 41C58 48 59 11 36 17 9 23 26 54 49 54"/>
+    <use xlink:href="#leaflet" transform="translate(19 28) rotate(-61) scale(.9)"/>
+    <path fill="url(#gold)" d="M19 38 35 31 40 38 24 46Z"/>
+  </g>
+  <g transform="translate(448 128)">
+    <path fill="url(#teal)" d="M6 45 14 21 31 9 51 19 58 45 34 58Z"/>
+    <path fill="#315c56" stroke="none" d="M8 44 20 27 44 29 56 44 34 56Z"/>
+    <path fill="none" stroke="#d3f59a" stroke-width="3.5" d="M8 44 33 12 34 55M57 44 33 12M10 31 33 41 53 31M16 20 33 28 50 20"/>
+    <path fill="url(#gold)" d="M21 11 32 5 43 11 33 21Z"/>
+    <circle cx="33" cy="40" r="5" fill="#fffac0"/>
+  </g>
+  <!-- Rhythm, roving hunter, perpetual hunt -->
+  <g transform="translate(0 192)">
+    <path fill="url(#teal)" d="M7 35Q7 8 34 7L28 15 43 13Q24 31 7 35ZM21 50Q37 31 56 32 51 54 28 57L34 49Z"/>
+    <path fill="url(#gold)" d="M5 43 23 34 25 22 34 31 38 16 58 8 43 23 41 40 30 34 24 45Z"/>
+  </g>
+  <g transform="translate(64 192)">
+    <path fill="url(#gold)" d="M6 27Q17 19 30 30L26 8Q38 12 42 24L54 23 58 29 48 31Q41 45 32 47L12 56 17 45 7 47 17 37Z"/>
+    <path fill="url(#teal)" d="M6 6Q32 9 40 32L24 28 13 21 22 21Z"/>
+    <path fill="#73403a" stroke="none" d="M22 39 43 34 29 44 14 51Z"/>
+    <circle cx="49" cy="27" r="1.8" stroke="none" fill="#422734"/>
+  </g>
+  <g transform="translate(128 192)">
+    <path fill="url(#gold)" d="M22 37 8 27 5 9 14 19 19 5 20 24 28 26 32 13 36 26 44 24 45 5 50 19 59 9 56 27 42 37Z"/>
+    <path fill="url(#teal)" d="M24 29 32 22 40 29 55 27 48 39 40 43 37 55 32 59 27 55 24 43 16 39 9 27Z"/>
+    <path fill="#255b62" stroke="none" d="M32 30 46 35 37 40 35 53 32 55Z"/>
+    <path fill="#422537" d="M20 34 26 36 26 39ZM44 34 38 36 38 39ZM28 51 36 51 32 55Z"/>
+    <use xlink:href="#gleam" transform="translate(32 29)"/>
+  </g>
+  <!-- Six crossings -->
+  <g transform="translate(192 192)">
+    <path fill="url(#red)" d="M6 15 19 21 29 8 33 21 50 13 45 28 59 35 45 39 45 55 30 46 15 55 17 38 5 34 13 26Z"/>
+    <path fill="url(#gold)" d="M12 44Q16 24 28 14L21 37ZM22 49Q27 25 44 13L34 38ZM34 49Q37 30 54 20L43 42Z"/>
+  </g>
+  <g transform="translate(256 192)">
+    <path fill="#355f57" d="M6 19 42 7 56 43 24 56Z"/>
+    <path fill="none" stroke="#c5e38a" stroke-width="4" d="M6 19 42 7 56 43 24 56ZM16 16 32 51M29 13 44 46M13 31 46 20M19 44 52 31"/>
+    <path fill="url(#gold)" d="M6 12 12 20 6 26ZM35 9 44 5 49 14 40 17ZM50 40 58 38 56 47 47 48ZM17 51 27 47 30 56 22 59Z"/>
+  </g>
+  <g transform="translate(320 192)">
+    <path fill="url(#teal)" d="M53 8Q33 7 17 30L25 30 6 43 9 22 12 26Q25 6 53 8Z"/>
+    <path fill="url(#gold)" d="M54 13Q33 18 29 40L36 38 19 57 15 34 21 39Q29 15 54 13Z"/>
+    <path fill="url(#iron)" d="M57 18Q46 26 48 40L54 37 42 55 35 37 40 41Q40 25 57 18Z"/>
+  </g>
+  <g transform="translate(384 192)">
+    <path fill="url(#gold)" d="M6 35 15 25 28 22 37 10 51 7 58 23 54 34 40 35 31 42 20 45 12 54Z"/>
+    <path fill="#a95b43" stroke="none" d="M12 43 52 24 54 32 35 35 20 44 12 50Z"/>
+    <ellipse cx="46" cy="22" rx="11" ry="15" transform="rotate(-26 46 22)" fill="url(#teal)"/>
+    <path fill="none" stroke="#774731" stroke-width="4" d="M15 25 22 44M30 21 38 35"/>
+    <use xlink:href="#gleam" transform="translate(46 20)"/>
+  </g>
+  <g transform="translate(448 192)">
+    <path fill="url(#red)" d="M6 37 16 18 12 30 26 24 20 39 9 51 13 37Z"/>
+    <path fill="url(#gold)" d="M22 14 41 32 21 51 27 32Z"/>
+    <path fill="url(#iron)" d="M34 8 59 32 34 56 44 32Z"/>
+    <path stroke="none" fill="#dc8750" d="M28 32 38 32 25 46Z"/>
+    <path stroke="none" fill="#73bfbc" d="M46 32 55 32 39 48Z"/>
+  </g>
+  <!-- Turn shot, scatter, pierce, hunt -->
+  <g transform="translate(0 256)">
+    <path fill="url(#gold)" d="M19 13C64-8 75 51 32 54L29 45C62 35 46 7 22 19L28 26 5 23 13 6Z"/>
+    <use xlink:href="#dart" fill="url(#teal)" transform="translate(25 40) rotate(165) scale(.8 1.1)"/>
+  </g>
+  <g transform="translate(64 256)">
+    <use xlink:href="#dart" fill="url(#teal)" transform="translate(19 33) rotate(-111) scale(.9 .85)"/>
+    <use xlink:href="#dart" fill="url(#teal)" transform="translate(45 33) rotate(-69) scale(.9 .85)"/>
+    <use xlink:href="#dart" fill="url(#gold)" transform="translate(32 32) rotate(-90) scale(1.01)"/>
+  </g>
+  <g transform="translate(128 256)">
+    <path fill="url(#dusk)" d="M7 29 18 16 48 47 35 58Z"/>
+    <path fill="url(#iron)" d="M10 24 21 11 50 42 39 52 33 44 16 36Z"/>
+    <path fill="url(#gold)" d="M6 50 20 33 27 35 31 42 14 58ZM29 28 18 21 57 6 44 45 37 36 31 40 23 33Z"/>
+    <path fill="#e6763a" stroke="none" d="M53 11 44 42 37 34 31 38 28 36Z"/>
+    <path fill="#fffed8" stroke="none" d="M23 22 52 10 33 25Z"/>
+  </g>
+  <g transform="translate(192 256)">
+    <path fill="url(#teal)" d="M12 19Q5 21 8 32C13 42 20 34 17 27ZM24 7C11 22 29 32 30 16ZM40 7C26 16 38 35 44 20ZM55 18C35 25 47 44 55 31Z"/>
+    <path fill="url(#gold)" d="M29 28C22 29 9 44 14 52Q17 58 30 54C41 57 50 55 50 47 46 37 36 27 29 28Z"/>
+    <path fill="#864945" stroke="none" d="M22 44 32 31 41 44 35 41 33 52 28 52 29 41Z"/>
+  </g>
+  <!-- Fork, tripwire, heartseeker -->
+  <g transform="translate(256 256)">
+    <path fill="url(#teal)" d="M28 57C29 30 21 29 14 22L11 33 6 7 31 15 21 18Q35 29 35 48L34 57Z"/>
+    <path fill="url(#gold)" d="M35 57C34 30 43 29 50 22L53 33 58 7 33 15 43 18Q27 30 28 48L28 57Z"/>
+    <path fill="#ffe4a1" d="M22 39 32 45 44 39 42 49 32 58 22 50Z"/>
+  </g>
+  <g transform="translate(320 256)">
+    <path fill="url(#gold)" d="M7 49 8 19 16 7 22 18 18 53ZM44 46 46 18 53 9 58 20 55 52Z"/>
+    <path fill="none" stroke-width="9" d="M9 24Q25 40 55 25M10 36Q34 50 55 35"/>
+    <path fill="none" stroke="#dbdf95" stroke-width="4.5" d="M9 24Q25 40 55 25M10 36Q34 50 55 35"/>
+    <use xlink:href="#leaflet" transform="translate(33 32) rotate(-43) scale(.84)"/>
+    <use xlink:href="#leaflet" transform="translate(33 42) rotate(85) scale(.74)"/>
+  </g>
+  <g transform="translate(384 256)">
+    <path fill="url(#red)" d="M26 24C8 6-10 36 26 56 63 37 43 7 26 24Z"/>
+    <path fill="url(#gold)" d="M8 49 32 25 19 21 58 6 44 45 39 32 15 56Z"/>
+    <path fill="#a64b34" stroke="none" d="M53 12 44 40 39 30 15 54 12 52Z"/>
+    <path fill="#fffee2" stroke="none" d="M28 20 53 10 36 23Z"/>
+    <use xlink:href="#gleam" transform="translate(22 40) scale(1.08)"/>
+  </g>
+</svg>

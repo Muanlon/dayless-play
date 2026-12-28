@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" id="running">
+  <style>
+    .orbit { opacity:.72 }
+    :target .orbit { opacity:1 }
+    @media (prefers-reduced-motion:no-preference) {
+      :target .turn { transform-origin:60px 60px; animation:turn 2.6s linear infinite }
+      @keyframes turn { to { transform:rotate(360deg) } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="steel" x2=".35" y2="1">
+      <stop stop-color="#c3ab86"/><stop offset=".28" stop-color="#fffcdf"/>
+      <stop offset=".61" stop-color="#afceea"/><stop offset="1" stop-color="#fffde4"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".15" y2="1">
+      <stop stop-color="#fff7ba"/><stop offset=".38" stop-color="#ffc360"/>
+      <stop offset=".68" stop-color="#c5782e"/><stop offset="1" stop-color="#914325"/>
+    </linearGradient>
+    <linearGradient id="wisp">
+      <stop stop-color="#ffae42" stop-opacity="0"/><stop offset=".55" stop-color="#ffb643" stop-opacity=".38"/>
+      <stop offset=".88" stop-color="#ffe58b" stop-opacity=".76"/><stop offset="1" stop-color="#fffce7"/>
+    </linearGradient>
+    <path id="arc" d="M18 38C35 -5 94 1 107 43L117 36L108 73L86 43L96 46C86 13 42 8 18 38Z"/>
+    <g id="wispPair" fill="url(#wisp)">
+      <use xlink:href="#arc"/><use xlink:href="#arc" transform="rotate(180 60 60)"/>
+    </g>
+    <g id="glint">
+      <path d="M21 34Q70 -15 103 48L108 65" stroke="url(#wisp)" stroke-width="3" fill="none"/>
+      <path d="M106 61L102 48L91 45Z" fill="#fffbd0"/>
+      <path d="M64 4L66 10L72 12L66 14L64 20L62 14L56 12L62 10Z" fill="#fff9d0"/>
+      <circle cx="42" cy="23" r="2.4" fill="#ffdda0"/>
+    </g>
+    <g id="arrows">
+      <use xlink:href="#wispPair" opacity=".75" filter="url(#soft)"/>
+      <use xlink:href="#wispPair"/>
+      <use xlink:href="#glint"/><use xlink:href="#glint" transform="rotate(180 60 60)"/>
+    </g>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <clipPath id="back"><path d="M0 0H120V60H0Z"/></clipPath>
+    <clipPath id="front"><path d="M0 60H120V120H0Z"/></clipPath>
+  </defs>
+  <!-- Split the same tilted orbit at the sword's depth. -->
+  <g class="orbit" transform="translate(60 64) rotate(-22) scale(1 .53) translate(-60 -60)">
+    <g clip-path="url(#back)" opacity=".66"><use class="turn" xlink:href="#arrows"/></g>
+  </g>
+  <g stroke="#4c2921" stroke-width="4" stroke-linejoin="round">
+    <path d="M53 15H67V38H53Z" fill="#a64728"/>
+    <path d="M54 21L66 17M54 30L66 26" stroke="#f4a549" stroke-width="3"/>
+    <path d="M50 12L54 4H66L70 12L64 16H56Z" fill="url(#gold)"/>
+    <path d="M54 11L57 6H65L62 9Z" fill="#fff2ac" stroke="none"/>
+    <path d="M47 41H73L71 87L60 115L49 87Z" fill="url(#steel)"/>
+    <path d="M60 47L71 43L69 85L60 109Z" stroke="none" fill="#5d7296"/>
+    <path d="M69 45L71 43L69 85L60 109L66 84Z" stroke="none" fill="#b4d8eb"/>
+    <path d="M52 81L60 96L59 57L53 67Z" stroke="none" fill="#fffdf0"/>
+    <path d="M31 47Q31 30 47 33L60 37L73 33Q89 30 89 47L80 42L60 51L40 42Z" fill="url(#gold)"/>
+    <path d="M39 37L59 42L77 36" stroke="#fff1a2" stroke-width="3.5" fill="none"/>
+    <path d="M48 40L60 28L72 40L60 54Z" fill="url(#gold)" stroke-width="3"/>
+    <path d="M54 40L60 34L66 40L60 48Z" fill="#d74622" stroke="#893822" stroke-width="2"/>
+    <circle cx="59" cy="38" r="2.6" fill="#fff9bd" stroke="none"/>
+  </g>
+  <g class="orbit" transform="translate(60 64) rotate(-22) scale(1 .53) translate(-60 -60)">
+    <g clip-path="url(#front)"><use class="turn" xlink:href="#arrows"/></g>
+  </g>
+</svg>
