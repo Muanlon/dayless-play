@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 284" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#fff3c9"/><stop offset=".2" stop-color="#b47a3e"/><stop offset=".38" stop-color="#ffe7ab"/>
+      <stop offset=".64" stop-color="#906037"/><stop offset=".85" stop-color="#fad697"/><stop offset="1" stop-color="#a46536"/>
+    </linearGradient>
+    <path id="rim" d="M96 12 168 25 184 41V218L164 238 96 267 28 238 8 218V41L24 25Z"/>
+    <g id="etch" stroke="url(#gold)" stroke-linejoin="round">
+      <path d="M83 22 28 32 15 45V214L32 231 79 251M8 69V39L24 23 84 13M8 195V220L27 240 84 264"/>
+      <path d="M13 29 22 32 13 51 4 39ZM6 125 11 132 6 139 1 132ZM7 202 14 219 37 242 23 240 7 224Z" fill="#463120"/>
+      <path d="M21 87Q44 47 85 45L75 40M42 57Q60 41 82 41M27 199Q53 227 82 224L76 229"/>
+      <path d="M44 55Q45 48 59 45Q55 50 44 55ZM35 65Q29 58 39 52Q40 56 35 65ZM45 216Q64 218 70 224Q54 224 45 216Z" fill="url(#gold)" stroke="none"/>
+      <path d="M23 41 25 47 30 49 25 51 23 57 21 51 16 49 21 47ZM29 215 33 219 29 223 25 219Z" fill="#ffe1a5" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#rim" stroke="#271b1b" stroke-width="6"/>
+  <use href="#rim" stroke="url(#gold)" stroke-width="2.5"/>
+  <use href="#etch"/><use href="#etch" transform="translate(192) scale(-1 1)"/>
+  <circle cx="96" cy="132" r="80" stroke="url(#gold)"/>
+  <path d="M54 14Q77 16 96 3Q115 16 138 14L112 22 96 41 80 22ZM96 278 79 254 96 243 113 254Z" fill="#322422" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M96 5 108 20 96 34 84 20Z" fill="url(#gold)"/>
+  <path d="M96 7 96 28 88 20Z" fill="#ffefbd"/>
+  <path d="M96 247 101 257 96 269 91 257Z" fill="url(#gold)"/>
+</svg>

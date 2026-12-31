@@ -10,19 +10,24 @@
     <linearGradient id="jade" x2=".28" y2=".92">
       <stop stop-color="#e5ffb6"/><stop offset=".38" stop-color="#81dbb1"/><stop offset="1" stop-color="#177574"/>
     </linearGradient>
-    <path id="frame" d="M9 50Q38 42 48 17Q116 19 200 12Q284 19 352 17Q362 42 391 50Q362 58 352 83Q284 81 200 88Q116 81 48 83Q38 58 9 50Z"/>
-    <g id="jewel">
-      <path d="M29 50Q43 48 57 49L86 50L58 51Q42 52 29 50M47 28Q51 23 57 23H113L53 25L37 42Z" fill="url(#rim)"/>
-      <path d="M43 50L56 35L69 50L56 65Z" fill="#39241c" stroke="url(#rim)" stroke-width="2"/>
-      <path d="M47 50L56 39L65 50L56 61Z" fill="url(#jade)"/>
-      <path d="M47 50L56 39L54 49L56 61Z" fill="#cbffda"/>
-      <path d="M56 42Q57 49 63 50Q57 51 56 58Q55 51 49 50Q55 49 56 42" fill="#fffed2"/>
+    <path id="frame" d="M58 15Q200 9 342 15C364 16 375 27 375 50S364 84 342 85Q200 91 58 85C36 84 25 73 25 50S36 16 58 15Z"/>
+    <g id="grove">
+      <path d="M127 19L58 22Q33 23 33 49Q36 25 59 24Z" fill="#fff4bf" opacity=".64"/>
+      <path d="M33 52Q34 77 58 78L122 80Q101 78 85 73Q45 83 33 52" fill="#8cc59a" opacity=".3"/>
+      <g transform="rotate(-13 64 50)" stroke="#302319" stroke-width="1.8">
+        <path d="M61 49Q64 58 59 65Q67 66 70 63Q65 58 67 49Z" fill="#f9d699"/>
+        <path d="M47 49C50 31 76 30 81 48Q83 54 77 54Q65 52 52 55Q46 56 47 49Z" fill="url(#jade)"/>
+        <path d="M48 53Q64 44 80 51Q79 54 69 53Q52 54 48 53Z" fill="#ffe29c" stroke-width="1"/>
+        <g fill="#fff7cc" stroke="none">
+          <circle cx="57" cy="44" r="2.2"/><circle cx="64" cy="40" r="2.1"/><circle cx="72" cy="43" r="1.6"/>
+        </g>
+      </g>
+      <circle cx="81" cy="59" r="2" fill="#ffe092"/><circle cx="87" cy="53" r="1.3" fill="#bbffc6"/>
     </g>
   </defs>
   <g stroke-linejoin="round">
-    <use xlink:href="#frame" fill="#6c3923" stroke="#241a19" stroke-width="7" y="2"/>
+    <use xlink:href="#frame" fill="#754129" stroke="#241a19" stroke-width="6" y="2"/>
     <use xlink:href="#frame" fill="url(#enamel)" stroke="url(#rim)" stroke-width="3"/>
-    <use xlink:href="#jewel"/><use xlink:href="#jewel" transform="translate(400 0) scale(-1 1)"/>
-    <path fill="#fff9c8" d="M78 10Q79 16 84 17Q79 18 78 24Q77 18 72 17Q77 16 78 10M312 77Q313 82 317 82Q313 83 312 88Q311 83 307 82Q311 82 312 77"/>
+    <use xlink:href="#grove"/><use xlink:href="#grove" transform="translate(400 0) scale(-1 1)"/>
   </g>
 </svg>
