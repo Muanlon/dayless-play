@@ -80,14 +80,14 @@
   <link rel="stylesheet" href="gear-gems.css?v=5">
   <link rel="stylesheet" href="enhancement.css?v=9">
   <link rel="stylesheet" href="explore.css?v=4">
-  <link rel="stylesheet" href="journey.css?v=26">
+  <link rel="stylesheet" href="journey.css?v=28">
   <link rel="stylesheet" href="run-controls.css?v=4">
   <link rel="stylesheet" href="draft.css?v=8">
   <link rel="stylesheet" href="atlas.css?v=11">
-  <link rel="stylesheet" href="creation.css?v=34">
+  <link rel="stylesheet" href="creation.css?v=35">
   <link rel="stylesheet" href="prologue.css?v=7">
   <link rel="stylesheet" href="tutorial.css?v=1">
-  <link rel="stylesheet" href="practice.css?v=7">
+  
 </head>
 <body>
   <div id="bootStatus" hidden role="status" style="position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82vw,310px);padding:24px 16px;text-align:center;background:#17231ff5;color:#fff4d3;border:1px solid #ae9060;border-radius:12px;font:15px/1.6 system-ui">
@@ -131,36 +131,9 @@
       <div id="eliteHud" class="elite-hud hidden"><strong id="eliteName">菌脉异变体</strong><div id="eliteBars" class="elite-bars"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="elite-poise"><span><i id="elitePoiseBar"></i></span></div><div class="enemy-buffs"><span id="eliteDefenseIcon" title="精英减伤 68%" aria-label="精英减伤 68%">◆</span><span title="菌脉侵染：本图小怪狂暴" aria-label="菌脉侵染">♨</span><span id="eliteWeakIcon" class="weak hidden" title="硬直击破：承伤增加 50%" aria-label="硬直击破">✦</span></div><small id="eliteStatus">异变领域 · 三层生命</small></div>
       <button id="quickEquip" type="button" class="hidden" aria-live="polite"></button>
       <div id="toast" class="toast"></div>
-      <aside id="practiceControls" class="practice-controls" hidden aria-label="练功房快捷调试">
-        <header><b>练功房</b><span id="practiceDamage">累计伤害 0</span></header>
-        <button type="button" id="practiceBasic">普通攻击</button>
-        <div id="practiceSkills"></div>
-        <footer><button data-practice="ready">恢复<span> / </span>清冷却</button><button data-practice="reset">重置目标</button><button data-practice="config">配置</button></footer>
-      </aside>
+      
       <div id="prompt" class="prompt hidden">点击互动</div>
-      <section id="debugEditor" class="debug-editor hidden" aria-label="地图调试工具">
-        <header><b>地图调试模式</b><span id="debugStatus">选择平台或资源进行编辑</span><button type="button" id="editorItemsBtn" hidden>＋ 添加物品</button></header>
-        <div class="debug-tools">
-          <button type="button" data-editor-add="moss" hidden>＋ 苔石台</button>
-          <button type="button" data-editor-add="steps" hidden>＋ 石阶台</button>
-          <button type="button" data-editor-add="crates" hidden>＋ 箱堆</button>
-          <button type="button" data-editor-add="furnace" hidden>＋ 锻造炉</button>
-          <button type="button" data-editor-add="bounty" hidden>＋ 悬赏牌</button>
-          <button type="button" data-editor-add="quests" hidden>＋ 任务牌</button>
-          <button type="button" data-editor-add="potions" hidden>＋ 药水摊</button>
-          <button type="button" data-editor-add="flower">＋ 花草</button>
-          <button type="button" data-editor-add="grass">＋ 草丛</button>
-          <button type="button" data-editor-add="rock">＋ 石头</button>
-          <button type="button" data-editor-add="vine">＋ 藤蔓</button>
-          <button type="button" id="editorScaleDownBtn">－ 缩小</button>
-          <button type="button" id="editorScaleUpBtn">＋ 放大</button>
-          <button type="button" id="editorLayerBtn">可遮挡</button>
-          <button type="button" id="editorZBackBtn">向后一层</button>
-          <button type="button" id="editorZFrontBtn">向前一层</button>
-          <button type="button" id="editorDeleteBtn" class="danger">删除选中</button>
-          <button type="button" id="editorCloseBtn">完成编辑</button>
-        </div>
-      </section>
+      
       <div class="mobile-controls" aria-label="游戏操作">
         <div id="mobileMoveStick" class="mobile-move" role="application" aria-label="移动摇杆">
           <i class="mobile-stick-ring"></i>
@@ -173,10 +146,7 @@
           <button type="button" data-panel="codex">图鉴</button>
           <button type="button" id="journeyBtn" title="任务与副本">任务</button>
           <button type="button" data-panel="inventory">背包</button>
-          <div class="utility-tools">
-            <button type="button" id="debugToggle" data-debug-toggle aria-pressed="false">调试</button>
-            <button type="button" id="practiceEnter" data-practice="enter">练功房</button>
-          </div>
+          
         </div>
         <button type="button" id="autoBtn">挂机</button>
       </div>
@@ -331,7 +301,7 @@
   <script src="branch-icons.js?v=16"></script>
   <link rel="stylesheet" href="badge-effects.css?v=6">
   <link rel="stylesheet" href="buttons.css?v=29">
-  <link rel="stylesheet" href="services.css?v=19">
+  <link rel="stylesheet" href="services.css?v=23">
   <script src="badge-effects.js?v=6"></script>
   <script src="biome-landscape.js?v=9"></script>
   <script src="biome-floor.js?v=10"></script>
@@ -345,13 +315,13 @@
   <link rel="stylesheet" href="passive-atlas.css?v=14">
   <link rel="stylesheet" href="skills.css?v=8">
   <link rel="stylesheet" href="skill-gems.css?v=9">
-  <link rel="stylesheet" href="debug-items.css?v=1">
+  
   <script src="passive-atlas.js?v=17"></script>
   <script src="skill-gems.js?v=16"></script>
   <script src="rune-fx.js?v=3"></script>
   <script src="rune-sword.js?v=3"></script>
   <script src="rune-bow.js?v=5"></script>
   <script src="rune-staff.js?v=3"></script>
-  <script src="game.js?v=542"></script>
+  <script src="game.js?v=548"></script>
 </body>
 </html>
