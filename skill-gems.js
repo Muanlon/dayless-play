@@ -4,7 +4,7 @@ window.DaylessGems=(()=>{function p({weapon:v,id:f,original:w,form:l,pair:g,equi
         <small>${w} · ${s.name} · 主符文预览</small>
         <button data-gem-close aria-label="关闭演示">×</button>
       </div>
-      <img src="assets/runes/${v}${f}-${s.id}.webp?v=8" width="480" height="240" alt="${s.form[0]} · ${s.form[1]}">
+      <img src="assets/runes/${v}${f}-${s.id}.webp?v=9" width="480" height="240" alt="${s.form[0]} · ${s.form[1]}">
       <div class="rune-caption">${s.form[1]}</div>
       <div class="rune-actions">${x}</div>
     </section>`:"",D=`<div class="skill-links">技能符文<small>点击符文预览主孔招式</small></div>
